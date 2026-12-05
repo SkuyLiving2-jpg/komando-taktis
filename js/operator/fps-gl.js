@@ -100,13 +100,13 @@ c=mix(c,uS2*1.04,hz*.4);
 c+=uSunC*(pow(sd,7.)*.16+pow(sd,48.)*.42)*(.45+.55*hz)*mix(1.,.12,nt);
 c*=1.-.1*max(-mu,0.)*(1.-hz)*(1.-nt);
 c+=uSunC*(smoothstep(.99955,.9998,mu)*mix(9.,1.6,nt)+pow(sd,1400.)*mix(2.5,.6,nt));
-if(el>0.){float t=(2300.-uCam.z)/max(el,.015);vec2 w=uCam.xy+d.xy*t,q=w/2400.+vec2(uTime*.009,uTime*.003),cov=vec2(uNight>.5?.56:.5);
+if(el>0.){float t=(2300.-uCam.z)/max(el,.015);vec2 w=uCam.xy+d.xy*t,q=w/2400.+vec2(uTime*.022,uTime*.008)+.07*vec2(sin(uTime*.05+w.y/3100.),cos(uTime*.043+w.x/2700.)),cov=vec2((uNight>.5?.56:.5)+.025*sin(uTime*.031));
  float de=cden(q,cov.x),dl=cden(q+uSunV.xy*.035,cov.x),fade=smoothstep(.0,.16,el);
  float lit=exp(-dl*1.7)*(.62+.38*(1.-de));
  vec3 shd=uSky*1.25+uGnd*.3+uSunC*.1,brt=uSunC*1.02+uSky*.5;vec3 cc=mix(shd,brt,lit)*mix(1.,.16,nt);
  cc+=uSunC*pow(sd,5.)*de*(1.-de)*1.6*mix(1.,.2,nt);
  cc=mix(cc,uS2*1.02,hz*.55);
- float ci=0.;if(uLo<.5){vec2 r=w/9000.+vec2(uTime*.004,0.);ci=smoothstep(.55,.85,noise(vec2(r.x*1.,r.y*5.))*.6+noise(r*7.)*.4)*.32*(1.-de);}
+ float ci=0.;if(uLo<.5){vec2 r=w/9000.+vec2(uTime*.009,uTime*.002);ci=smoothstep(.55,.85,noise(vec2(r.x*1.,r.y*5.))*.6+noise(r*7.)*.4)*.32*(1.-de);}
  c=mix(c,uSunC*.5+uSky*.9,ci*fade*mix(1.,.2,nt));
  c=mix(c,cc,de*fade*.94);}
 if(uNight>.5&&el>0.){float s=hash(floor(d.xy/max(el,.05)*420.));c+=vec3(step(.997,s)*(.5+.5*sin(uTime*3.+s*99.)))*.8*(1.-hz);}
