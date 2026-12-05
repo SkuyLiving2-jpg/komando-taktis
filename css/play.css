@@ -321,6 +321,11 @@ body.play .fm-box.tm { position: relative; width: 100%; height: 100%; max-height
 .tm-big { position: relative; padding: 6px 0; } .tm-big::before { content: ""; position: absolute; inset: 20% 0; background: radial-gradient(closest-side, var(--a2), transparent); }
 .tm-big svg { position: relative; width: 100%; height: auto; fill: #e5e1d6; overflow: visible; filter: drop-shadow(0 4px 8px rgba(0,0,0,.6)); animation: tmGun .5s ease; }
 .tm-det.still .tm-big svg { animation: none; }
+/* v7.9 gambar model 3D senjata operator (F.gunPic) menggantikan siluet */
+.tm-c .gpic { width: 74px; height: 22px; object-fit: contain; opacity: .8; filter: brightness(1.4) drop-shadow(0 1px 2px rgba(0,0,0,.7)); transition: opacity .2s, transform .25s; }
+.tm-c.on .gpic, .tm-c:hover .gpic { opacity: 1; }
+.tm-big .gpic { position: relative; display: block; width: 100%; height: auto; filter: brightness(1.35) drop-shadow(0 4px 8px rgba(0,0,0,.6)); animation: tmGun .5s ease; }
+.tm-det.still .tm-big .gpic { animation: none; }
 @keyframes tmGun { from { opacity: 0; transform: translateX(-20px) scale(.96); } to { opacity: 1; transform: none; } }
 .tm-name em, .tm-kit em, .tm-ab em, .tm-ps em, .tm-stats em { display: block; font-style: normal; font-size: 10px; letter-spacing: .28em; color: var(--dim); }
 .tm-name h2 { margin: 1px 0 3px; font-size: 21px; letter-spacing: .14em; color: var(--a); line-height: 1.05; }
@@ -355,7 +360,7 @@ body.play .tm-foot .fm-go::after { content: ""; position: absolute; top: 0; bott
 body.play .tm-foot .fm-go:active { transform: scale(.97); }
 @media (max-height: 340px) { .tm-c { min-height: 42px; padding: 5px 8px; grid-template-columns: 60px 1fr; } .tm-c svg { width: 60px; } .tm-name h2 { font-size: 17px; } .tm-name p { display: none; } }
 @media (orientation: portrait) { .tm-main { grid-template-columns: 1fr; grid-template-rows: auto 1fr; } .tm-list { grid-auto-flow: column; grid-auto-columns: 46%; overflow-x: auto; overflow-y: hidden; } }
-@media (prefers-reduced-motion: reduce) { .tm-c, .tm-det, .tm-big svg, .tm-stats u.f, .tm-foot .fm-go::after { animation: none !important; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .tm-c, .tm-det, .tm-big svg, .tm-big .gpic, .tm-stats u.f, .tm-foot .fm-go::after { animation: none !important; opacity: 1; } }
 
 /* ---------- peta operasi (menu utama): sapuan radar dari tengah, denyut pos musuh ---------- */
 .pm-ping { position: absolute; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; border: 1.5px solid #ff5a46; pointer-events: none; opacity: 0; animation: pmPing 2.4s ease-out infinite; animation-delay: var(--d); }
