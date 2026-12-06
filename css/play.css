@@ -947,3 +947,32 @@ body.cine-on #ftouch, body.cine-on #fcamp, body.cine-on #fcsub { display: none !
 #gpback .gb-h small { font-size: 11px; opacity: .75; }
 #gpback .gb-l { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px 10px; }
 @media (max-height: 430px) { #gpback { bottom: 70px; padding: 6px 8px; } #gpback .gm-i { padding: 2px 5px; font-size: 11px; } }
+/* v8.3 MAIN → PILIH MODE (Battlefield · Kampanye · Ekstraksi) */
+.pm-modes { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+.pm-mode { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; text-align: left; cursor: pointer; color: #e8e2cf; font-family: inherit; border: 1px solid rgba(255, 210, 74, .3); border-left: 3px solid #ffd24a; border-radius: 3px;
+  background: linear-gradient(100deg, rgba(255, 210, 74, .12), rgba(14, 16, 20, .4)); transition: background .2s, transform .2s; animation: pmModeIn .35s ease-out both; animation-delay: calc(var(--d, 0) * 70ms); }
+.pm-p.still .pm-mode { animation: none; }
+@keyframes pmModeIn { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+.pm-mode > em { flex: none; width: 38px; font-style: normal; font-size: 24px; line-height: 1; text-align: center; color: #ffd24a; }
+.pm-mode span { flex: 1; min-width: 0; }
+.pm-mode b { display: block; font-size: clamp(14px, 2.8vh, 18px); letter-spacing: .16em; color: #fff; }
+.pm-mode small { display: block; margin-top: 2px; font-size: 11px; letter-spacing: .04em; opacity: .78; }
+.pm-mode > i { flex: none; font-style: normal; font-size: 10.5px; letter-spacing: .12em; color: #3dff9a; white-space: nowrap; }
+.pm-mode[data-go="ext"] { border-color: rgba(255, 96, 64, .4); border-left-color: #ff6040; background: linear-gradient(100deg, rgba(255, 96, 64, .14), rgba(14, 16, 20, .4)); }
+.pm-mode[data-go="ext"] > em { color: #ff8060; }
+@media (hover: hover) { .pm-mode:hover { background: linear-gradient(100deg, rgba(255, 210, 74, .26), rgba(14, 16, 20, .35)); transform: translateX(3px); } .pm-mode[data-go="ext"]:hover { background: linear-gradient(100deg, rgba(255, 96, 64, .28), rgba(14, 16, 20, .35)); } }
+.pm-mode:focus-visible { outline: 1px solid #ffd24a; outline-offset: 2px; }
+@media (max-height: 430px) { .pm-mode { padding: 6px 10px; gap: 8px; } .pm-mode > em { font-size: 18px; width: 26px; } .pm-mode small { display: none; } }
+/* v8.3 layar EKSTRAKSI: pilihan sebelum berangkat & bekal dari gudang */
+.pm-p[data-s="ext"] .cp-dk small { display: block; margin-top: 2px; font-size: 9.5px; opacity: .7; }
+.xm-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 4px; }
+.xm-eq { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; }
+.xm-it { display: flex; flex-direction: column; gap: 2px; padding: 7px 9px; text-align: left; cursor: pointer; color: inherit; font: inherit; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.14); border-radius: 2px; }
+.xm-it b { font-size: 11.5px; letter-spacing: .1em; } .xm-it small { font-size: 10px; line-height: 1.3; opacity: .75; } .xm-it em { font-style: normal; font-size: 9.5px; letter-spacing: .12em; color: #ffd24a; }
+.xm-it.on { border-color: #3dff9a; background: rgba(61, 255, 154, .12); } .xm-it.on em { color: #3dff9a; } .xm-it.no { opacity: .42; cursor: default; }
+@media (max-height: 430px) { .xm-it small { display: none; } .xm-it { padding: 4px 7px; } }
+/* v8.3 panel tujuan Ekstraksi dalam game (gaya panel kampanye) */
+.fcamp b.hot { color: #ff9a5a; } .fcamp .fx-l { list-style: none; margin: 3px 0 0; padding: 0; font-size: 11.5px; line-height: 1.45; text-shadow: 0 1px 2px #000; }
+.fcamp .fx-l li { opacity: .9; } .fcamp .fx-l li.ok { color: #7dff9a; opacity: .75; } .fcamp .fx-l li.no { color: #ff7a6a; opacity: .7; text-decoration: line-through; }
+@media (max-height: 430px) { .fcamp .fx-l { font-size: 10px; line-height: 1.3; } }
+body.cine-on #fext { display: none !important; }
