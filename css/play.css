@@ -899,6 +899,7 @@ body.cine-on #ftouch, body.cine-on #fcamp, body.cine-on #fcsub { display: none !
 .fcsub.me { border-left-color: #fff; } .fcsub.me em { color: #fff; }
 /* v4.1 panel kampanye: daftar & rincian bergulir sendiri, tombol MULAI OPERASI selalu terlihat (HP: dulu terpotong di bawah layar) */
 .pm-p.cp { overflow: hidden; }
+.pm-p.cp[data-s="ext"] { overflow-y: auto; overscroll-behavior: contain; }   /* v8.3.1 layar EKSTRAKSI tidak punya daftar bergulir sendiri: panel yang bergulir (dulu terkunci oleh .pm-p.cp milik kampanye) */
 .cp-body { flex: 1 1 auto; grid-template-rows: minmax(0, 1fr); }
 .cp-list { max-height: none; min-height: 0; overscroll-behavior: contain; touch-action: pan-y; }
 .cp-det { overflow-y: auto; min-height: 0; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y; }
