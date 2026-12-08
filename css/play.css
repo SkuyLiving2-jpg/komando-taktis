@@ -985,3 +985,7 @@ body.cine-on #ftouch, body.cine-on #fcamp, body.cine-on #fcsub { display: none !
   #fext .fx-l li.ok { display: none; }
 }
 body.cine-on #fext { display: none !important; }
+/* v8.5 HP: HUD kontekstual — saat aman (tanpa kontak/tembakan/luka ±6 dtk) tombol yang jarang dipakai meredup; kembali penuh begitu ada aksi */
+#ftouch .tbs .tbtn { transition: opacity .45s; }
+#ftouch.calm .tbs .tbtn[data-b="gren"], #ftouch.calm .tbs .tbtn[data-b="knife"], #ftouch.calm .tbs .tbtn[data-b="ab"], #ftouch.calm .tbs .tbtn[data-b="swap"], #ftouch.calm .tbs .tbtn[data-b="hook"] { opacity: calc(var(--ta) * .38); }
+.fm-set small.mb-n { display: block; margin: -2px 0 6px; font-size: 10px; opacity: .65; line-height: 1.3; }
