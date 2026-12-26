@@ -159,6 +159,7 @@ body[data-doc="us"] #pover .pt-go { background: #4aa3ff; }
 @keyframes tpul { 50% { box-shadow: 0 0 16px rgba(255,210,74,.8); } }
 #ftouch .ttopbar { position: absolute; right: 10px; top: 6px; display: flex; gap: 8px; z-index: 4; }   /* posisi persis (area aman) diatur fps-touch */
 #ftouch .ttopbar .tbtn { position: relative; flex-direction: row; }
+#ftouch.tcin .tstk, #ftouch.tcin .tradio { visibility: hidden; }   /* v9.3 adegan naik Hercules */
 #ftouch .ttop { width: 44px; height: 44px; font-size: 12px; border-radius: 10px; }
 /* killstreak: tombol ★ di bilah atas (angka = siap pakai) + menu tarik-turun */
 #ftouch .tstk { position: relative; font-size: 18px; color: #ffd24a; overflow: visible; }
