@@ -675,6 +675,7 @@ body.play #stage { overflow: hidden; overflow: clip; }
 #ftouch .tbtn.press { background: rgba(241,237,227,.45); }
 #ftouch .ttop { border-radius: 6px; }
 #ftouch .tbtn .tn { color: #ffc266; }
+#ftouch .tbtn[data-b="nv"] .tn { font-size: 8.5px; letter-spacing: 0; }
 #ftouch .tj { border: 1.5px solid rgba(255,255,255,.3); background: radial-gradient(circle, rgba(0,0,0,.05), rgba(0,0,0,.28)); }
 #ftouch .tj i { background: rgba(241,237,227,.5); border: 2px solid rgba(255,255,255,.75); box-shadow: 0 0 10px rgba(0,0,0,.4); }
 #ftouch .tsp { color: #ff9f1c; font-family: var(--ui); }
