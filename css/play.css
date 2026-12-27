@@ -393,7 +393,8 @@ body.play .fmenu.tx .fm-box.tx-box { position: relative; width: 100%; height: 10
 .tx-sw.on { background: var(--a2); border-color: var(--a); } .tx-sw.on i { transform: translateX(20px); background: var(--a); box-shadow: 0 0 10px var(--a); }
 
 /* JEDA */
-.fm-box.tp { display: grid; grid-template-columns: minmax(230px, 38%) 1fr; gap: 12px; }
+/* v9.3.1 kolom kanan minmax(0, 1fr): di HP kecil deret tab yang lebar dulu mendorong panel keluar layar (saklar di kanan tidak terjangkau) */
+.fm-box.tp { display: grid; grid-template-columns: minmax(230px, 38%) minmax(0, 1fr); gap: 12px; }
 .tp-side { display: flex; flex-direction: column; gap: 9px; min-height: 0; animation: txL .35s ease; }
 @keyframes txL { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
 .tp-st { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
@@ -411,7 +412,8 @@ body.play .fmenu.tx .fm-box.tx-box { position: relative; width: 100%; height: 10
 .tp-two { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .tp-act .tp-out { color: #ff8a7a; border-color: rgba(255,90,70,.4); background: rgba(255,60,40,.06); }
 .tp-act button:active, .tx-tabs button:active, .tx-seg button:active, .ta-u:active { transform: scale(.97); }
-.tp-main { display: grid; grid-template-rows: auto 1fr; gap: 8px; min-height: 0; }
+.tp-main { display: grid; grid-template-rows: auto 1fr; grid-template-columns: minmax(0, 1fr); gap: 8px; min-height: 0; min-width: 0; }
+.tp-main .tx-tabs { overflow-x: auto; scrollbar-width: none; } .tp-main .tx-tabs::-webkit-scrollbar { display: none; }
 .tp-pane { min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; touch-action: pan-y; padding: 4px 12px 10px; border: 1px solid var(--ln); border-radius: 12px; background: linear-gradient(160deg, rgba(24,22,21,.86), rgba(8,6,6,.88)); animation: tmDet .3s ease; scrollbar-width: thin; }
 .tp-pane.still { animation: none; }
 .tp-r, .tp-pane .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,.06); min-height: 46px; }
@@ -477,6 +479,7 @@ body.play .fmenu.tx .fm-box.tx-box { position: relative; width: 100%; height: 10
 .ta-msg { font-size: 10px; letter-spacing: .04em; color: var(--dim); padding: 6px 10px 7px; border-top: 1px solid var(--ln); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ta-msg.on { color: var(--a); }
 @media (max-height: 340px) { .tx-ttl small { display: none; } .tp-st b { font-size: 14px; } .tp-act .tp-go { min-height: 40px; } .ta-u { min-height: 48px; } }
+@media (max-width: 720px) { .fm-box.tp { grid-template-columns: minmax(190px, 34%) minmax(0, 1fr); gap: 9px; } .tp-main .tx-tabs { gap: 1px; } .tp-main .tx-tabs button { font-size: 9.5px; letter-spacing: .03em; padding: 8px 4px; } }
 @media (max-width: 640px) { .tx-chips span + span { display: none; } .ta-cat span { display: none; } }
 @media (prefers-reduced-motion: reduce) { .fmenu.tx, .tp-side, .tp-pane, .ta-u, .ta-cmd, .tp-go::after { animation: none !important; opacity: 1; } }
 #ftouch.tfull > * { visibility: hidden; }
