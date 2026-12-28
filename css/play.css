@@ -1031,3 +1031,39 @@ body.rp-on #ftouch, body.rp-on #fcamp, body.rp-on #fcsub, body.rp-on #fpsmenu, b
 .bk-f { flex: 1 1 auto; padding: 8px 12px; border: 1px solid var(--pl); background: rgba(0,0,0,.25); letter-spacing: .12em; font-size: 11px; text-align: center; cursor: pointer; } .bk-f input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .bk-tb { width: calc(100% - 32px); margin: 12px 16px 0; border-collapse: collapse; font-size: 13px; } .bk-tb th { text-align: left; font: inherit; letter-spacing: 0; background: none; color: var(--pd); } .bk-tb td, .bk-tb th { padding: 5px 8px; border-bottom: 1px solid var(--pl); } .bk-tb td + td { color: var(--pa); }
 @media (max-width: 600px) { .bk-w { grid-template-columns: 1fr; } }
+
+/* ---------- v9.5 TAMPILAN SHADOW ---------- */
+.pm-card.sk { cursor: pointer; } .pm-card.sk .pm-cd > small::after { content: attr(data-x); } .pm-skb { display: inline-block; margin-top: 5px; padding: 3px 8px; border: 1px solid var(--pa); color: var(--pa); font-size: 10.5px; font-style: normal; letter-spacing: .1em; } .pm-card.sk:hover .pm-skb, .pm-card.sk:focus-visible .pm-skb { background: var(--pa); color: #0d0c0b; } .pm-card.sk:focus-visible { outline: none; }
+.sk-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(172px, 1fr)); gap: 7px; } .sk-c { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-height: 74px; padding: 8px 10px; text-align: left; font: inherit; color: var(--pt); background: rgba(0,0,0,.28); border: 1px solid var(--pl); cursor: pointer; }
+.sk-c b { font-size: 13px; letter-spacing: .06em; } .sk-c small { font-size: 11px; line-height: 1.35; color: var(--pd); } .sk-c.on, .sk-c:hover { border-color: var(--pa); background: var(--pa2); color: var(--pt); } .sk-c.lk b { color: var(--pd); } .sk-c.lk .sk-w { opacity: .45; } .sk-c em { position: absolute; right: 8px; top: 8px; font-size: 10px; font-style: normal; color: var(--pa); letter-spacing: .08em; }
+.sk-w { display: flex; gap: 3px; margin-bottom: 2px; } .sk-w i { width: 22px; height: 9px; border: 1px solid rgba(255,255,255,.22); } .sk-n { color: var(--pd); } .sk-lk { flex: 1; padding: 10px 14px; border: 1px solid var(--pl); background: #101114; font-size: 13px; } .sk-p .pt-go { letter-spacing: .14em; } .sk-p .pt-go:disabled { opacity: .55; cursor: default; }
+
+/* ---------- v10 PERANG GUGUS PULAU: peta perang, layar akhir ---------- */
+.pm-modes .wm-free { margin: 6px 0 0; }
+.pm-p.wm { gap: 8px; }
+.pm-p.wm .pm-h .pm-dif { margin-left: auto; }
+.wm-at { flex: none; padding: 7px 12px; font-size: 12px; font-weight: 700; letter-spacing: .04em; color: #1d0d02; background: #ffb347; border-radius: 3px; }
+.wm-g { flex: 1 0 auto; display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(210px, 1fr); gap: 12px; min-height: 0; align-items: stretch; }
+.wm-m { position: relative; min-height: 210px; aspect-ratio: 5 / 4; align-self: start; width: 100%; max-height: 100%; border-radius: 4px; overflow: hidden; border: 1px solid rgba(255,255,255,.1);
+  background: radial-gradient(120% 90% at 30% 20%, #17344a, #0b1d2c 70%); }
+.wm-m svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wm-l { stroke: rgba(170,205,225,.24); stroke-width: 1.4; stroke-dasharray: 4 6; fill: none; vector-effect: non-scaling-stroke; } .wm-l.hot { stroke: rgba(255,190,90,.85); }
+.wm-i { stroke-width: 1.6; vector-effect: non-scaling-stroke; fill: #5b3230; stroke: #b0605a; } .wm-i.go { fill: #7c3c34; stroke: #ff8a70; } .wm-i.b { fill: #22597a; stroke: #6cc5f2; } .wm-i.at { fill: #8a5a1e; stroke: #ffc267; animation: wmat 1.3s ease-in-out infinite; } .wm-i.on { stroke-width: 3; stroke: #fff; }
+@keyframes wmat { 50% { fill: #c07a22; } }
+.wm-r { position: absolute; transform: translate(-50%, -50%); min-width: 44px; min-height: 40px; padding: 2px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; background: none; border: 0; color: #f4e6dc; font: inherit; cursor: pointer; text-shadow: 0 1px 3px #000, 0 0 2px #000; }
+.wm-r i { font-style: normal; font-size: 17px; line-height: 1; } .wm-r span { font-size: 9.5px; font-weight: 700; letter-spacing: .05em; line-height: 1.1; max-width: 74px; text-align: center; } .wm-r.b { color: #dff4ff; } .wm-r.at { color: #fff0cf; } .wm-r.on span { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.wm-r u { position: absolute; top: -9px; text-decoration: none; font-size: 8.5px; font-weight: 700; letter-spacing: .06em; padding: 1px 5px; color: #1a1200; background: #ffd24a; border-radius: 2px; text-shadow: none; white-space: nowrap; }
+.wm-r.on, .wm-r:hover { background: none; color: #fff; }
+.wm-r:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+.wm-d { display: flex; flex-direction: column; gap: 7px; min-width: 0; } .wm-d p { margin: 0; font-size: 12.5px; line-height: 1.45; color: #cfd2d2; } .wm-d .wm-bn { color: #9fdcff; } .wm-d .wm-dl { color: #ffd24a; }
+.wm-n { font-size: clamp(16px, 3.6vh, 22px); letter-spacing: .04em; color: #fff; line-height: 1.15; } .wm-k { font-size: 11px; font-weight: 700; letter-spacing: .06em; color: #ff9c86; } .wm-k.b { color: #8ed4ff; } .wm-k.at { color: #ffc267; } .wm-x { font-size: 12px; color: #a9adad; }
+.wm-d .pt-go { flex: none; letter-spacing: .12em; }
+.wm-bl { margin-top: auto; padding-top: 7px; border-top: 1px solid rgba(255,255,255,.1); } .wm-bl em { font-style: normal; font-size: 10.5px; font-weight: 700; letter-spacing: .06em; color: #a9adad; } .wm-bl ul { list-style: none; margin: 3px 0 0; padding: 0; font-size: 11.5px; line-height: 1.5; color: #cfd2d2; } .wm-bl small { display: block; font-size: 11.5px; color: #a9adad; }
+.wm-rows { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; } .wm-row { padding: 8px 12px; background: rgba(255,255,255,.05); border-radius: 4px; } .wm-row small { display: block; font-size: 10.5px; letter-spacing: .05em; color: #b5b8b8; } .wm-row b { font-size: 13px; color: #eef0f0; } .wm-row.g b { color: #9be8a8; } .wm-row.w b { color: #ffc267; } .wm-row.c b { color: #ff9c86; }
+@media (max-height: 460px) { .wm-g { grid-template-columns: minmax(0, 1.5fr) minmax(190px, 1fr); gap: 9px; } .wm-m { min-height: 0; } .wm-d { gap: 5px; } .wm-d p { font-size: 11.5px; line-height: 1.35; } .wm-r span { font-size: 8.5px; max-width: 54px; } .wm-r i { font-size: 15px; } .wm-r u { font-size: 8px; padding: 1px 3px; } .wm-at { padding: 5px 10px; font-size: 11px; } }
+@media (max-width: 720px) {   /* layar sempit: peta selebar panel, keterangan di bawahnya, tombol SERANG menempel */
+  .wm-g { grid-template-columns: minmax(0, 1fr); gap: 7px; } .wm-m { aspect-ratio: 16 / 9; max-height: none; } .wm-d .pt-go { position: sticky; bottom: 0; order: 9; z-index: 2; } .wm-bl { margin-top: 0; }
+}
+@media (max-width: 720px) { .sk-p .pm-h h3, .pm-p.wm .pm-h h3 { letter-spacing: .06em; font-size: 12px; white-space: nowrap; } .sk-p .pm-dif, .pm-p.wm .pm-dif { letter-spacing: .04em; padding: 3px 6px; white-space: nowrap; } .sk-p .pm-back, .pm-p.wm .pm-back { letter-spacing: .06em; padding: 5px 9px; white-space: nowrap; } }
+@media (min-width: 1100px) and (min-height: 640px) { .wm-r span { font-size: 12px; max-width: 110px; } .wm-r i { font-size: 21px; } .wm-r u { font-size: 10.5px; top: -12px; } }
+@media (prefers-reduced-motion: reduce) { .wm-i.at { animation: none; } }
