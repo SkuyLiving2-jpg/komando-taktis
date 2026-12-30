@@ -57,7 +57,9 @@ main { display: grid; grid-template-columns: 290px 1fr 350px; gap: 6px; min-heig
 
 /* ---------- kontrol ---------- */
 button { font: inherit; font-size: 11px; letter-spacing: .08em; color: var(--g); background: #05180c; border: 1px solid var(--g2); padding: 5px 8px; cursor: pointer; text-transform: uppercase; }
-button:hover { background: var(--g2); color: #000; } button.on { background: var(--g); color: #000; }
+/* v10.2 di halaman operator (body.play) aturan umum ini kalah dari kelas tombolnya sendiri (:where): dulu teks tombol terpilih jadi hitam di latar gelap, dan sorotan menempel di HP setelah ditekan */
+:where(body:not(.play)) button:hover { background: var(--g2); color: #000; } :where(body:not(.play)) button.on { background: var(--g); color: #000; }
+@media (hover: hover) { :where(body.play button):hover { background: var(--g2); color: #000; } } :where(body.play button).on { background: var(--g); color: #000; }
 button.red { color: var(--red); border-color: var(--red); } button.red:hover { background: var(--red); color: #000; }
 button.amb { color: var(--amber); border-color: var(--amber); } button.amb:hover { background: var(--amber); color: #000; }
 button:disabled { opacity: .3; pointer-events: none; }
