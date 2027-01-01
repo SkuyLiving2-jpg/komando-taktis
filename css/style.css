@@ -64,7 +64,7 @@ button.red { color: var(--red); border-color: var(--red); } button.red:hover { b
 button.amb { color: var(--amber); border-color: var(--amber); } button.amb:hover { background: var(--amber); color: #000; }
 button:disabled { opacity: .3; pointer-events: none; }
 button:focus-visible, input:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
-.ctl { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0; } .ctl label { width: 100%; font-size: 10px; color: var(--g2); letter-spacing: .18em; }
+.ctl { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0; } .ctl label, .ctl .lb { width: 100%; font-size: 10px; color: var(--g2); letter-spacing: .18em; }
 #roebtns button { flex: 1; font-size: 10px; padding: 6px 2px; }
 #roebtns button[data-roe="HOLD"].on { background: var(--cyan); border-color: var(--cyan); }
 #roebtns button[data-roe="TIGHT"].on { background: var(--amber); border-color: var(--amber); }
@@ -79,7 +79,7 @@ input[type=range] { width: 100%; accent-color: var(--g); }
 /* ---------- panel tengah ---------- */
 .viewp { flex: 1; padding: 17px 0 0; display: flex; flex-direction: column; }
 .vbar { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; padding: 6px 10px; border-bottom: 1px solid var(--line); }
-.vbar .grp { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; } .vbar label { font-size: 10px; color: var(--g2); letter-spacing: .15em; }
+.vbar .grp { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; } .vbar label, .vbar .lb { font-size: 10px; color: var(--g2); letter-spacing: .15em; }
 .vbar .grp button { padding: 3px 7px; font-size: 10px; } #speed { width: 110px; }
 .vstage { position: relative; flex: 1; min-height: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; }
 #radar { display: block; cursor: crosshair; } #map { position: absolute; inset: 0; display: none; cursor: grab; } #map:active { cursor: grabbing; }

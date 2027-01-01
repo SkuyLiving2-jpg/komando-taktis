@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>KOMANDO TAKTIS — NEXUS-4.0 Sistem Komando Kognitif</title>
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-doc="tni" data-view="radar">
@@ -84,7 +86,7 @@
       </section>
       <section class="panel only-war">
         <h2><span data-t="p_wctl"></span><span></span></h2>
-        <div class="ctl"><label data-t="w_diff"></label><span id="wdiff"><button data-d="0" data-t="w_d0"></button><button data-d="1" data-t="w_d1"></button><button data-d="2" data-t="w_d2"></button><button data-d="3" data-t="w_d3"></button></span></div>
+        <div class="ctl"><span class="lb" data-t="w_diff"></span><span id="wdiff"><button data-d="0" data-t="w_d0"></button><button data-d="1" data-t="w_d1"></button><button data-d="2" data-t="w_d2"></button><button data-d="3" data-t="w_d3"></button></span></div>
         <div class="ctl"><button id="wrestart" class="red" data-t="w_restart"></button></div>
         <div class="ctl"><button id="wfps" class="amb" data-t="v_fps_go"></button></div>
       </section>
@@ -98,8 +100,8 @@
           <span id="viewinfo"></span>
         </h2>
         <div class="vbar only-air">
-          <div class="grp"><label data-t="c_range"></label><span id="rangebtns"></span></div>
-          <div class="grp"><label><span data-t="c_sweep"></span> <span id="spv">5.0</span>s</label><input id="speed" type="range" min="2" max="12" step="0.5" value="5"></div>
+          <div class="grp"><span class="lb" data-t="c_range"></span><span id="rangebtns"></span></div>
+          <div class="grp"><label for="speed"><span data-t="c_sweep"></span> <span id="spv">5.0</span>s</label><input id="speed" type="range" min="2" max="12" step="0.5" value="5"></div>
           <div class="grp tg">
             <button id="oTrail" data-opt="trails" data-t="c_trail"></button>
             <button id="oGrid" data-opt="grid" data-t="c_grid"></button>
@@ -112,7 +114,7 @@
           </div>
         </div>
         <div class="vbar only-war">
-          <div class="grp"><label data-t="w_speed"></label><span id="wspeed"><button data-sp="1">1×</button><button data-sp="2">2×</button><button data-sp="4">4×</button></span></div>
+          <div class="grp"><span class="lb" data-t="w_speed"></span><span id="wspeed"><button data-sp="1">1×</button><button data-sp="2">2×</button><button data-sp="4">4×</button></span></div>
           <div class="grp tg">
             <button id="wFog" data-t="w_fog"></button>
             <button id="wGrid" data-t="w_grid"></button>
@@ -224,6 +226,7 @@
 <script src="js/operator/fps-land.js"></script>
 <script src="js/operator/fps-chute.js"></script>
 <script src="js/operator/fps-claycam.js"></script>
+<script src="js/operator/fps-tp.js"></script>
 <script src="js/operator/fps-cray.js"></script>
 <script src="js/operator/fps-kit.js"></script>
 <script src="js/operator/fps-zcmd.js"></script>
